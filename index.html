@@ -2,7 +2,7 @@
 <html lang="pt">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Caderneta PAC 26/27</title>
 <meta name="theme-color" content="#3c5992">
 <meta name="description" content="Caderneta de cromos do Peniche Amigos Clube, época 2026-2027: marca os teus cromos, vê o que falta e troca por QR.">
@@ -60,17 +60,14 @@ button{cursor:pointer}
 </header>
 
 <style>
-.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs .wrap{display:flex;gap:4px}
-.tabs button{flex:1;border:0;background:none;padding:12px 6px;min-height:48px;font:600 16px Figtree,sans-serif;color:var(--soft);border-bottom:3px solid transparent}
-.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--lime)}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:9px 4px 10px;min-height:64px;font:600 13px Figtree,sans-serif;color:var(--soft)}
+.tabs svg{width:24px;height:24px}
+.tabs button[aria-selected=true]{color:light-dark(var(--navy),var(--lime))}
 .view{padding:16px 0 48px}.view[hidden]{display:none}
 </style>
-<nav class="tabs"><div class="wrap" role="tablist">
-  <button role="tab" data-v="album" aria-selected="true">Caderneta</button>
-  <button role="tab" data-v="listas" aria-selected="false">Listas</button>
-  <button role="tab" data-v="trocar" aria-selected="false">Trocar (QR)</button>
-</div></nav>
 
 <style>
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
@@ -88,7 +85,7 @@ button{cursor:pointer}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .chips button{flex:none;border:1px solid var(--line);background:var(--slot);border-radius:20px;padding:6px 12px;font-size:13px;white-space:nowrap;min-height:36px}
 .chips button.full{border-color:var(--lime);background:color-mix(in srgb,var(--lime) 22%,var(--slot))}
-.sec{margin:18px 0 6px;scroll-margin-top:64px}
+.sec{margin:18px 0 6px;scroll-margin-top:12px}
 .sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .sh h3{font-size:20px}
 .sh span{font:700 13px "JetBrains Mono",ui-monospace,monospace;color:var(--soft);white-space:nowrap}
@@ -189,7 +186,7 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 </main>
 
 <style>
-#toast{position:fixed;left:0;right:0;margin-inline:auto;width:max-content;bottom:18px;transform:translateY(calc(100% + 40px));visibility:hidden;background:#0f2147;color:#fff;border-radius:12px;padding:10px 14px;font-size:15px;display:flex;gap:12px;align-items:center;transition:transform .25s;z-index:9;max-width:calc(100% - 28px)}
+#toast{position:fixed;left:0;right:0;margin-inline:auto;width:max-content;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateY(calc(100% + 40px));visibility:hidden;background:#0f2147;color:#fff;border-radius:12px;padding:10px 14px;font-size:15px;display:flex;gap:12px;align-items:center;transition:transform .25s;z-index:9;max-width:calc(100% - 28px)}
 #toast.on{transform:translateY(0);visibility:visible}
 #tMsg{min-width:0}
 #toast button{flex:none;white-space:nowrap;border:0;background:var(--lime);color:#0f2147;border-radius:8px;padding:6px 10px;font-weight:600;min-height:36px}
@@ -203,6 +200,11 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 #cam button{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#fff;color:#0f2147;border:0}
 </style>
 <div id="cam" hidden><video id="vid" playsinline muted></video><div class="frame"></div><p>Aponta para o QR da outra pessoa</p><button class="btn" id="camX">Fechar</button></div>
+<nav class="tabs"><div class="wrap" role="tablist">
+  <button role="tab" data-v="album" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3.5"/><circle cx="17" cy="7" r="3.5"/><circle cx="7" cy="17" r="3.5"/><circle cx="17" cy="17" r="3.5"/></svg>Caderneta</button>
+  <button role="tab" data-v="listas" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="3"/></svg>Listas</button>
+  <button role="tab" data-v="trocar" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h.01M17 21h4v-4"/></svg>Trocar</button>
+</div></nav>
 <div id="toast" role="status"><span id="tMsg"></span><button id="tBtn" hidden>Desfazer</button></div>
 <canvas id="cv" hidden></canvas>
 
