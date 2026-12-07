@@ -1,12 +1,11 @@
 // Muda a versão sempre que publicares alterações, para os telemóveis apanharem a nova app.
-const VERSION = "cromos-pac-v2";
+const VERSION = "cromos-pac-v3";
 const FILES = [
   "./", "index.html", "manifest.webmanifest",
   "vendor/qrcode.js", "vendor/jsQR.js",
   "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png",
   "fonts/barlow-latin-400-normal.woff2", "fonts/barlow-latin-600-normal.woff2",
-  "fonts/barlow-condensed-latin-600-normal.woff2", "fonts/barlow-condensed-latin-800-normal.woff2",
-  "fonts/permanent-marker-latin-400-normal.woff2"
+  "fonts/barlow-condensed-latin-600-normal.woff2", "fonts/barlow-condensed-latin-800-normal.woff2"
 ];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

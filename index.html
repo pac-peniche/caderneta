@@ -17,11 +17,10 @@
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
-@font-face{font-family:"Permanent Marker";font-weight:400;font-display:swap;src:url(fonts/permanent-marker-latin-400-normal.woff2) format("woff2")}
 /* VOICE: clube de bairro, energético mas arrumado — uma app que parece feita pelo clube.
    IDEA: a própria caderneta: cada número é um espaço de cromo, cheio ou vazio.
    PICTURE: a grelha de cromos é a imagem; cabeçalho azul com pinceladas verdes como a capa.
-   COLOUR and TYPE: azul-marinho do PAC, verde-lima do logo, laranja da capa só para repetidos; Barlow Condensed + Permanent Marker no título.
+   COLOUR and TYPE: azul-marinho do PAC, verde-lima do logo, laranja da capa só para repetidos; Barlow Condensed em todos os títulos.
    LAYOUT: cabeçalho em banda, separadores fixos, secções empilhadas; uma coluna no telemóvel. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1529);--ink:light-dark(#0f2147,#e8eef9);--soft:light-dark(#5b6b88,#9fb0cc);--navy:#1f3d78;--band:light-dark(#1f3d78,#13284f);--lime:#9cc83b;--orange:#f0a12e;--line:light-dark(#c9d6ea,#2a3d63);--card:light-dark(#f3f7fd,#122244);--slot:light-dark(#ffffff,#0f1d39)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -42,7 +41,7 @@ button{cursor:pointer}
 .top::before,.top::after{content:"";position:absolute;right:-40px;height:26px;width:260px;transform:rotate(-24deg);border-radius:14px;opacity:.9}
 .top::before{top:-2px;right:-34px;width:170px;background:var(--lime)}.top::after{top:30px;right:-70px;width:210px;background:#fff;opacity:.14}
 .club{font-size:13px;opacity:.85;position:relative}
-.top h1{font-family:"Permanent Marker",cursive;font-weight:400;font-size:40px;color:var(--lime);margin:4px 0 14px;position:relative}
+.top h1{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:52px;text-transform:uppercase;letter-spacing:.01em;color:var(--lime);margin:4px 0 14px;position:relative}
 .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;position:relative}
 .big b{font:800 40px/1 "Barlow Condensed",sans-serif}
 .big span{font-size:16px;opacity:.9}
@@ -53,8 +52,8 @@ button{cursor:pointer}
 </style>
 <header class="top">
   <div class="wrap">
-    <div class="club">Peniche Amigos Clube · Época 2026–2027</div>
-    <h1>Caderneta de Cromos</h1>
+    <div class="club">Peniche Amigos Clube</div>
+    <h1>Caderneta</h1>
     <div class="big"><b id="kGot">0</b><span>de 150 cromos · <span id="kPct">0%</span></span></div>
     <div class="bar"><span id="kBar" style="width:0"></span></div>
     <div class="mini"><span>Faltam <b id="kMiss">150</b></span><span>Repetidos <b id="kDup">0</b></span><span id="sync">Guardado neste telemóvel</span></div>
