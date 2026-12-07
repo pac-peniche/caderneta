@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Caderneta PAC 26/27</title>
-<meta name="theme-color" content="#3c5992">
+<meta name="theme-color" content="#3c5992" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f3055" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Caderneta de cromos do Peniche Amigos Clube, época 2026-2027: marca os teus cromos, vê o que falta e troca por QR.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cromos teste">
 <style>
@@ -39,7 +41,7 @@ button{cursor:pointer}
 
 <style>
 .top{background:var(--band);color:#fff;padding:10px 0 12px}
-@supports (-webkit-touch-callout:none){.top{padding-top:30px}}
+@supports (-webkit-touch-callout:none){.top{padding-top:calc(env(safe-area-inset-top) + 30px)}html{background:var(--band)}body{min-height:100vh}}
 .brand{display:flex;align-items:center;gap:10px}
 .logo{width:44px;height:44px;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
 .top h1{font:700 24px/1 Unbounded,Figtree,sans-serif;letter-spacing:-.01em;color:var(--lime);margin:0}
