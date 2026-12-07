@@ -249,7 +249,7 @@ function renderAlbum(){
       const lab=v===0?"falta":v===1?"tenho":"tenho, "+(v-1)+" repetido"+(v>2?"s":"");
       items+=`<button class="t${v?" got":""}" data-n="${n}" aria-label="Cromo ${n}, ${lab}"><b>${n}</b>${v>1?`<i>+${v-1}</i>`:""}</button>`;
     }
-    h+=`<section class="sec" id="s${a}"><div class="sh"><h3>${nm}</h3><span>${a}–${b} · ${got}/${tot}</span></div><div class="mb"><span style="width:${got/tot*100}%"></span></div>${items?`<div class="grid">${items}</div>`:`<p class="none">${filter==="miss"?"Secção completa.":"Sem repetidos nesta secção."}</p>`}</section>`;
+    h+=`<section class="sec" id="s${a}"><div class="sh"><h3>${nm}</h3><span>${got}/${tot}</span></div><div class="mb"><span style="width:${got/tot*100}%"></span></div>${items?`<div class="grid">${items}</div>`:`<p class="none">${filter==="miss"?"Secção completa.":"Sem repetidos nesta secção."}</p>`}</section>`;
     ch+=`<button data-s="${a}" class="${got===tot?"full":""}">${nm} ${got}/${tot}</button>`;
   }
   $("#album").innerHTML=h;$("#chips").innerHTML=ch;
