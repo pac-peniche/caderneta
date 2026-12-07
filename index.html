@@ -13,20 +13,21 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cromos PAC">
 <style>
-@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Unbounded;font-weight:700;font-display:swap;src:url(fonts/unbounded-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(fonts/figtree-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
 /* VOICE: clube de bairro, energético mas arrumado — uma app que parece feita pelo clube.
    IDEA: a própria caderneta: cada número é um espaço de cromo, cheio ou vazio.
    PICTURE: a grelha de cromos é a imagem; cabeçalho azul com pinceladas verdes como a capa.
-   COLOUR and TYPE: azul (#3c5992) e verde (#a6ad45) exatos do símbolo do PAC, laranja da capa só para repetidos; Barlow Condensed em todos os títulos.
+   COLOUR and TYPE: azul (#3c5992) e verde (#a6ad45) exatos do símbolo do PAC, laranja da capa só para repetidos; Unbounded no título, Figtree no texto, JetBrains Mono nos números (como a app Rotina).
    LAYOUT: cabeçalho em banda, separadores fixos, secções empilhadas; uma coluna no telemóvel. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1529);--ink:light-dark(#0f2147,#e8eef9);--soft:light-dark(#5b6b88,#9fb0cc);--navy:#3c5992;--band:light-dark(#3c5992,#1f3055);--lime:#a6ad45;--orange:#f0a12e;--line:light-dark(#c9d6ea,#2a3d63);--card:light-dark(#f3f7fd,#122244);--slot:light-dark(#ffffff,#0f1d39)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;margin:0;line-height:1.05}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Figtree,system-ui,sans-serif;font-weight:700;margin:0;line-height:1.1}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--lime);outline-offset:2px}
@@ -40,9 +41,9 @@ button{cursor:pointer}
 .top{background:var(--band);color:#fff;padding:10px 0 12px}
 .brand{display:flex;align-items:center;gap:10px}
 .logo{width:44px;height:44px;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
-.top h1{font:800 32px/1 "Barlow Condensed",sans-serif;letter-spacing:-.01em;color:var(--lime);margin:0 0 3px;flex:1}
-.big{white-space:nowrap;font:600 16px "Barlow Condensed",sans-serif;opacity:.95}
-.big b{font-size:22px;font-weight:800}
+.top h1{font:700 24px/1 Unbounded,Figtree,sans-serif;letter-spacing:-.01em;color:var(--lime);margin:0 0 3px;flex:1}
+.big{white-space:nowrap;font:700 14px "JetBrains Mono",ui-monospace,monospace;opacity:.95}
+.big b{font-size:20px}
 .bar{height:6px;border-radius:4px;background:rgba(255,255,255,.18);margin:10px 0 6px;overflow:hidden}
 .bar span{display:block;height:100%;background:var(--lime);border-radius:4px;transition:width .35s}
 .mini{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;opacity:.9}
@@ -59,7 +60,7 @@ button{cursor:pointer}
 <style>
 .tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .tabs .wrap{display:flex;gap:4px}
-.tabs button{flex:1;border:0;background:none;padding:12px 6px;min-height:48px;font:600 16px "Barlow Condensed",sans-serif;letter-spacing:.02em;color:var(--soft);border-bottom:3px solid transparent}
+.tabs button{flex:1;border:0;background:none;padding:12px 6px;min-height:48px;font:600 16px Figtree,sans-serif;color:var(--soft);border-bottom:3px solid transparent}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--lime)}
 .view{padding:16px 0 48px}.view[hidden]{display:none}
 </style>
@@ -85,17 +86,17 @@ button{cursor:pointer}
 .chips button.full{border-color:var(--lime);background:color-mix(in srgb,var(--lime) 22%,var(--slot))}
 .sec{margin:18px 0 6px;scroll-margin-top:64px}
 .sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.sh h3{font-size:22px;font-weight:800}
-.sh span{font-size:13px;color:var(--soft);white-space:nowrap}
+.sh h3{font-size:20px}
+.sh span{font:700 13px "JetBrains Mono",ui-monospace,monospace;color:var(--soft);white-space:nowrap}
 .mb{height:4px;background:var(--line);border-radius:3px;margin:6px 0 10px;overflow:hidden}
 .mb span{display:block;height:100%;background:var(--lime)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:10px}
 .t{position:relative;aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);background:var(--slot);display:grid;place-items:center;padding:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;transition:transform .12s}
 .t:active{transform:scale(.94)}
-.t b{font:800 16px "Barlow Condensed",sans-serif;color:var(--soft)}
+.t b{font:700 15px "JetBrains Mono",ui-monospace,monospace;color:var(--soft)}
 .t.got{border:3px solid var(--lime);background:var(--navy)}
 .t.got b{color:#fff}
-.t i{position:absolute;top:-6px;right:-6px;background:var(--orange);color:#1b1300;font:800 13px/1 "Barlow Condensed",sans-serif;font-style:normal;border-radius:10px;padding:4px 6px;border:2px solid var(--bg)}
+.t i{position:absolute;top:-6px;right:-6px;background:var(--orange);color:#1b1300;font:700 11px/1 "JetBrains Mono",ui-monospace,monospace;font-style:normal;border-radius:10px;padding:4px 6px;border:2px solid var(--bg)}
 .none{font-size:13px;color:var(--soft);margin:0}
 </style>
 <main class="wrap">
@@ -117,8 +118,8 @@ button{cursor:pointer}
 <style>
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.card h2{font-size:22px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.card h2 small{font:400 13px Barlow,sans-serif;color:var(--soft)}
+.card h2{font-size:20px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card h2 small{font:400 13px Figtree,sans-serif;color:var(--soft)}
 .txt{white-space:pre-wrap;font-size:15px;margin:0 0 12px;max-height:340px;overflow:auto}
 textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:10px;background:var(--slot);padding:10px;font-size:16px;resize:vertical}
 input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--slot);padding:10px 12px;font-size:16px;min-height:44px}
@@ -151,12 +152,12 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 .filebtn{position:relative;overflow:hidden}
 .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .res{margin-top:16px}
-.res h2{font-size:22px;font-weight:800;margin:0 0 4px}
+.res h2{font-size:20px;margin:0 0 4px}
 .pick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
-.pick button{width:48px;height:48px;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--slot);font:800 16px "Barlow Condensed",sans-serif;color:var(--soft)}
+.pick button{width:48px;height:48px;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--slot);font:700 14px "JetBrains Mono",ui-monospace,monospace;color:var(--soft)}
 .pick button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .pick.give button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#1b1300}
-.sum{font:600 16px Barlow,sans-serif;margin:12px 0 0}
+.sum{font:600 16px Figtree,sans-serif;margin:12px 0 0}
 </style>
 <section class="view" id="v-trocar" hidden>
   <div class="cards">
