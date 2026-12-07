@@ -41,7 +41,7 @@ button{cursor:pointer}
 
 <style>
 .top{background:var(--band);color:#fff;padding:10px 0 12px}
-@supports (-webkit-touch-callout:none){.top{padding-top:calc(env(safe-area-inset-top) + 30px)}html{background:var(--band)}body{min-height:100vh}.sbar{display:block}}
+@supports (-webkit-touch-callout:none){.top{padding-top:calc(env(safe-area-inset-top) + 30px)}html{background:var(--band)}body{min-height:100vh}.sbar.sbar{display:block}}
 .sbar{display:none;position:fixed;top:0;left:0;right:0;height:max(1px,env(safe-area-inset-top));background:var(--band);z-index:10;pointer-events:none}
 .brand{display:flex;align-items:center;gap:10px}
 .logo{width:44px;height:44px;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
