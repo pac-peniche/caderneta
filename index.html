@@ -70,7 +70,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </style>
 
 <style>
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
 .seg{display:inline-flex;background:var(--card);border-radius:999px;padding:3px;border:1px solid var(--line)}
 .seg button{border:0;background:none;border-radius:999px;padding:5px 13px;min-height:34px;font-weight:600;font-size:14px;color:var(--soft)}
 .tools .btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:5px 15px 5px 12px;border-radius:999px;font-size:14px}
@@ -80,8 +80,12 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
 .btn.lime{background:var(--lime);border-color:var(--lime);color:#0f2147}
 .btn:disabled{opacity:.45;cursor:default}
-.hint{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--soft);margin:0 0 12px}
-.hint svg{flex:none;margin-top:0}
+.tools{position:relative}
+.infob{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--soft);display:grid;place-items:center;padding:0}
+.infob[aria-expanded=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.pop{position:absolute;top:calc(100% + 8px);left:0;width:min(100%,360px);z-index:6;background:#0f2147;color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.pop[hidden]{display:none}
+.pop ul{margin:6px 0 0;padding-left:18px}.pop li{margin:3px 0}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .chips button{flex:none;border:1px solid var(--line);background:var(--slot);border-radius:20px;padding:6px 12px;font-size:13px;white-space:nowrap;min-height:36px}
 .chips button.full{border-color:var(--lime);background:color-mix(in srgb,var(--lime) 22%,var(--slot))}
@@ -110,8 +114,12 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
       <button data-m="add" aria-pressed="true">+ Pôr</button><button data-m="sub" aria-pressed="false">− Tirar</button>
     </div>
     <button class="btn" id="undo" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Desfazer</button>
+    <button class="infob" id="infoB" aria-label="Como usar" aria-expanded="false" aria-controls="infoP"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16.5v-5M12 7.8h.01" stroke-width="2.6"/></svg></button>
+    <div class="pop" id="infoP" role="dialog" aria-label="Como usar" hidden>
+      <b>Como usar</b>
+      <ul><li>Toca num número para marcar o cromo.</li><li>Toca outra vez para contar repetidos.</li><li>Mantém premido (ou usa “− Tirar”) para remover um.</li></ul>
+    </div>
   </div>
-  <p class="hint"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16.5v-5M12 7.8h.01" stroke-width="2.6"/></svg><span>Toca num número para o marcar; toca outra vez para contar repetidos. Mantém premido (ou usa “− Tirar”) para remover um.</span></p>
   <div class="chips" id="chips"></div>
   <div id="album"></div>
 </section>
@@ -317,7 +325,12 @@ function toast(msg,canUndo){
   $("#toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("#toast").classList.remove("on"),3200);
 }
 function doUndo(){const p=undo.pop();if(!p)return;st.c=p;save();renderAll();$("#toast").classList.remove("on");}
-$("#undo").onclick=doUndo;$("#tBtn").onclick=doUndo;
+$("#undo").onclick=doUndo;
+const infoB=$("#infoB"),infoP=$("#infoP");
+function setInfo(o){infoP.hidden=!o;infoB.setAttribute("aria-expanded",o);}
+infoB.onclick=e=>{e.stopPropagation();setInfo(infoP.hidden);};
+document.addEventListener("click",e=>{if(infoP.hidden||infoP.contains(e.target)||infoB.contains(e.target))return;setInfo(false);e.stopPropagation();e.preventDefault();},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setInfo(false);});$("#tBtn").onclick=doUndo;
 
 let press=null,skip=false;
 const alb=$("#album");
