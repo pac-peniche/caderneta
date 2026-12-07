@@ -1,5 +1,5 @@
 // Muda a versão sempre que publicares alterações, para os telemóveis apanharem a nova app.
-const VERSION = "cromos-pac-v3";
+const VERSION = "cromos-pac-v4";
 const FILES = [
   "./", "index.html", "manifest.webmanifest",
   "vendor/qrcode.js", "vendor/jsQR.js",
