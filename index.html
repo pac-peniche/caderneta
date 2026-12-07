@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caderneta PAC 26/27</title>
+<meta name="theme-color" content="#1f3d78">
+<meta name="description" content="Caderneta de cromos do Peniche Amigos Clube, época 2026-2027: marca os teus cromos, vê o que falta e troca por QR.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cromos PAC">
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Permanent Marker";font-weight:400;font-display:swap;src:url(fonts/permanent-marker-latin-400-normal.woff2) format("woff2")}
+/* VOICE: clube de bairro, energético mas arrumado — uma app que parece feita pelo clube.
+   IDEA: a própria caderneta: cada número é um espaço de cromo, cheio ou vazio.
+   PICTURE: a grelha de cromos é a imagem; cabeçalho azul com pinceladas verdes como a capa.
+   COLOUR and TYPE: azul-marinho do PAC, verde-lima do logo, laranja da capa só para repetidos; Barlow Condensed + Permanent Marker no título.
+   LAYOUT: cabeçalho em banda, separadores fixos, secções empilhadas; uma coluna no telemóvel. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1529);--ink:light-dark(#0f2147,#e8eef9);--soft:light-dark(#5b6b88,#9fb0cc);--navy:#1f3d78;--band:light-dark(#1f3d78,#13284f);--lime:#9cc83b;--orange:#f0a12e;--line:light-dark(#c9d6ea,#2a3d63);--card:light-dark(#f3f7fd,#122244);--slot:light-dark(#ffffff,#0f1d39)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;margin:0;line-height:1.05}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff;position:relative;overflow:hidden;padding:22px 0 18px}
+.top::before,.top::after{content:"";position:absolute;right:-40px;height:26px;width:260px;transform:rotate(-24deg);border-radius:14px;opacity:.9}
+.top::before{top:-2px;right:-34px;width:170px;background:var(--lime)}.top::after{top:30px;right:-70px;width:210px;background:#fff;opacity:.14}
+.club{font-size:13px;opacity:.85;position:relative}
+.top h1{font-family:"Permanent Marker",cursive;font-weight:400;font-size:40px;color:var(--lime);margin:4px 0 14px;position:relative}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;position:relative}
+.big b{font:800 40px/1 "Barlow Condensed",sans-serif}
+.big span{font-size:16px;opacity:.9}
+.bar{height:10px;border-radius:6px;background:rgba(255,255,255,.18);margin:10px 0 8px;overflow:hidden;position:relative}
+.bar span{display:block;height:100%;background:var(--lime);border-radius:6px;transition:width .35s}
+.mini{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;opacity:.9;position:relative}
+.mini b{font-weight:600}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="club">Peniche Amigos Clube · Época 2026–2027</div>
+    <h1>Caderneta de Cromos</h1>
+    <div class="big"><b id="kGot">0</b><span>de 150 cromos · <span id="kPct">0%</span></span></div>
+    <div class="bar"><span id="kBar" style="width:0"></span></div>
+    <div class="mini"><span>Faltam <b id="kMiss">150</b></span><span>Repetidos <b id="kDup">0</b></span><span id="sync">Guardado neste telemóvel</span></div>
+  </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px}
+.tabs button{flex:1;border:0;background:none;padding:12px 6px;min-height:48px;font:600 16px "Barlow Condensed",sans-serif;letter-spacing:.02em;color:var(--soft);border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--lime)}
+.view{padding:16px 0 48px}.view[hidden]{display:none}
+</style>
+<nav class="tabs"><div class="wrap" role="tablist">
+  <button role="tab" data-v="album" aria-selected="true">Caderneta</button>
+  <button role="tab" data-v="listas" aria-selected="false">Listas</button>
+  <button role="tab" data-v="trocar" aria-selected="false">Trocar (QR)</button>
+</div></nav>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.seg{display:inline-flex;background:var(--card);border-radius:10px;padding:3px;border:1px solid var(--line)}
+.seg button{border:0;background:none;border-radius:8px;padding:8px 12px;min-height:40px;font-weight:600;font-size:15px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.seg.mode button[aria-pressed=true][data-m=sub]{background:#c0392b}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:600}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:#0f2147}
+.btn:disabled{opacity:.45;cursor:default}
+.hint{font-size:13px;color:var(--soft);margin:0 0 12px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--slot);border-radius:20px;padding:6px 12px;font-size:13px;white-space:nowrap;min-height:36px}
+.chips button.full{border-color:var(--lime);background:color-mix(in srgb,var(--lime) 22%,var(--slot))}
+.sec{margin:18px 0 6px;scroll-margin-top:64px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sh h3{font-size:22px;font-weight:800}
+.sh span{font-size:13px;color:var(--soft);white-space:nowrap}
+.mb{height:4px;background:var(--line);border-radius:3px;margin:6px 0 10px;overflow:hidden}
+.mb span{display:block;height:100%;background:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}
+.t{position:relative;aspect-ratio:3/4;border-radius:9px;border:2px dashed var(--line);background:var(--slot);display:grid;place-items:center;padding:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;transition:transform .12s}
+.t:active{transform:scale(.94)}
+.t b{font:800 16px "Barlow Condensed",sans-serif;color:var(--soft)}
+.t.got{border:2px solid var(--navy);background:var(--navy);box-shadow:inset 0 -7px 0 var(--lime)}
+.t.got b{color:#fff}
+.t i{position:absolute;top:-7px;right:-7px;background:var(--orange);color:#1b1300;font:800 13px/1 "Barlow Condensed",sans-serif;font-style:normal;border-radius:10px;padding:4px 6px;border:2px solid var(--bg)}
+.none{font-size:13px;color:var(--soft);margin:0}
+</style>
+<main class="wrap">
+<section class="view" id="v-album">
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Filtro">
+      <button data-f="all" aria-pressed="true">Todos</button><button data-f="miss" aria-pressed="false">Faltam</button><button data-f="dup" aria-pressed="false">Repetidos</button>
+    </div>
+    <div class="seg mode" role="group" aria-label="Modo">
+      <button data-m="add" aria-pressed="true">+ Pôr</button><button data-m="sub" aria-pressed="false">− Tirar</button>
+    </div>
+    <button class="btn" id="undo" disabled>Desfazer</button>
+  </div>
+  <p class="hint">Toca num número para o marcar; toca outra vez para contar repetidos. Mantém premido (ou usa “− Tirar”) para remover um.</p>
+  <div class="chips" id="chips"></div>
+  <div id="album"></div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font-size:22px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card h2 small{font:400 13px Barlow,sans-serif;color:var(--soft)}
+.txt{white-space:pre-wrap;font-size:15px;margin:0 0 12px;max-height:340px;overflow:auto}
+textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:10px;background:var(--slot);padding:10px;font-size:16px;resize:vertical}
+input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--slot);padding:10px 12px;font-size:16px;min-height:44px}
+label.lb{display:block;font-size:13px;color:var(--soft);margin:0 0 4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.msg{font-size:13px;color:var(--soft);margin:8px 0 0}
+details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+</style>
+<section class="view" id="v-listas" hidden>
+  <div class="cards">
+    <div class="card"><h2>Faltam <small id="lMissN"></small></h2><p class="txt" id="lMiss"></p><button class="btn pri" data-copy="lMiss">Copiar lista</button></div>
+    <div class="card"><h2>Repetidos <small id="lDupN"></small></h2><p class="txt" id="lDup"></p><button class="btn pri" data-copy="lDup">Copiar lista</button></div>
+  </div>
+  <details class="card">
+    <summary>Cópia de segurança</summary>
+    <p class="msg">Copia este código e guarda-o (por exemplo numa mensagem para ti). Para recuperar a caderneta, cola-o abaixo.</p>
+    <div class="row"><button class="btn" id="bkCopy">Copiar código de segurança</button></div>
+    <label class="lb" for="bkIn" style="margin-top:12px">Restaurar a partir de um código</label>
+    <textarea id="bkIn" placeholder="PACB1|…"></textarea>
+    <div class="row"><button class="btn" id="bkGo">Restaurar</button><button class="btn" id="reset">Apagar tudo</button></div>
+    <p class="msg" id="bkMsg"></p>
+  </details>
+</section>
+
+<style>
+.qr{background:#fff;border-radius:14px;padding:10px;width:min(100%,280px);margin:6px auto 10px;aspect-ratio:1}
+.qr svg{display:block;width:100%;height:100%}
+.code{font-size:13px;color:var(--soft);overflow-wrap:anywhere;text-align:center;margin:0 0 10px}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.res{margin-top:16px}
+.res h2{font-size:22px;font-weight:800;margin:0 0 4px}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.pick button{min-width:48px;min-height:44px;border-radius:9px;border:2px solid var(--line);background:var(--slot);font:800 16px "Barlow Condensed",sans-serif;color:var(--soft)}
+.pick button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.pick.give button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#1b1300}
+.sum{font:600 16px Barlow,sans-serif;margin:12px 0 0}
+</style>
+<section class="view" id="v-trocar" hidden>
+  <div class="cards">
+    <div class="card">
+      <h2>O meu código</h2>
+      <label class="lb" for="nm">O teu nome (aparece a quem ler o código)</label>
+      <input type="text" id="nm" maxlength="30" placeholder="Ex.: Paulo">
+      <div class="qr" id="qr"></div>
+      <p class="code" id="code"></p>
+      <div class="row" style="justify-content:center"><button class="btn pri" id="cpCode">Copiar código</button></div>
+      <p class="msg">Mostra o QR a quem vai trocar contigo, ou envia o código por mensagem. O código leva as tuas faltas e repetidos.</p>
+    </div>
+    <div class="card">
+      <h2>Ler o código de outro</h2>
+      <p class="msg" style="margin:0 0 10px">Aponta a câmara ao QR da outra pessoa, escolhe uma foto ou captura de ecrã, ou cola o código que te enviou.</p>
+      <div class="row" style="margin:0 0 12px"><button class="btn lime" id="camB">Ler QR com a câmara</button><span class="btn filebtn">Ler de uma foto<input type="file" id="foto" accept="image/*" aria-label="Ler QR de uma foto"></span></div>
+      <label class="lb" for="paste">Ou cola o código</label>
+      <textarea id="paste" placeholder="PAC1|…"></textarea>
+      <div class="row"><button class="btn pri" id="cmp">Comparar</button></div>
+      <p class="msg" id="readMsg"></p>
+    </div>
+  </div>
+  <div class="card res" id="res" hidden></div>
+</section>
+</main>
+
+<style>
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:#0f2147;color:#fff;border-radius:12px;padding:10px 14px;font-size:15px;display:flex;gap:12px;align-items:center;transition:transform .25s;z-index:9;max-width:calc(100% - 28px)}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+#toast button{border:0;background:var(--lime);color:#0f2147;border-radius:8px;padding:6px 10px;font-weight:600;min-height:36px}
+</style>
+<style>
+#cam{position:fixed;inset:0;z-index:20;background:#000;display:grid;place-items:center}
+#cam[hidden]{display:none}
+#cam video{width:100%;height:100%;object-fit:cover}
+#cam .frame{position:absolute;width:min(70vw,300px);aspect-ratio:1;border:4px solid var(--lime);border-radius:18px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
+#cam p{position:absolute;top:max(18px,env(safe-area-inset-top));left:0;right:0;text-align:center;color:#fff;margin:0;padding:0 16px}
+#cam button{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#fff;color:#0f2147;border:0}
+</style>
+<div id="cam" hidden><video id="vid" playsinline muted></video><div class="frame"></div><p>Aponta para o QR da outra pessoa</p><button class="btn" id="camX">Fechar</button></div>
+<div id="toast" role="status"><span id="tMsg"></span><button id="tBtn" hidden>Desfazer</button></div>
+<canvas id="cv" hidden></canvas>
+
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script>
+{
+const SECS=[["Staff",1,8],["Treinadores",9,22],["Delegados",23,30],["Seniores",31,49],["Juniores",50,64],["Juvenis",65,77],["Iniciados",78,92],["Infantis",93,108],["Benjamins",109,122],["Petizes e Traquinas",123,150]];
+const N=150,KEY="pac-cromos-2627";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const secOf=n=>SECS.find(s=>n>=s[1]&&n<=s[2]);
+let st={c:new Array(N+1).fill(0),name:"",t:0};
+let filter="all",mode="add",undo=[],trade=null;
+
+function clean(o){
+  if(!o||!Array.isArray(o.c))return null;
+  const c=new Array(N+1).fill(0);
+  for(let i=1;i<=N;i++){const v=Math.floor(+o.c[i]||0);c[i]=Math.max(0,Math.min(99,v));}
+  return {c,name:typeof o.name==="string"?o.name.slice(0,30):"",t:+o.t||0};
+}
+try{const s=clean(JSON.parse(localStorage.getItem(KEY)));if(s)st=s;}catch(e){}
+
+function save(){
+  st.t=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){toast("Não consegui guardar neste browser");}
+}
+function stats(){
+  let got=0,dup=0;
+  for(let n=1;n<=N;n++){if(st.c[n])got++;if(st.c[n]>1)dup+=st.c[n]-1;}
+  return {got,dup,miss:N-got};
+}
+function renderTop(){
+  const s=stats(),p=Math.round(s.got/N*100);
+  $("#kGot").textContent=s.got;$("#kPct").textContent=p+"%";$("#kBar").style.width=(s.got/N*100)+"%";
+  $("#kMiss").textContent=s.miss;$("#kDup").textContent=s.dup;
+}
+function renderAlbum(){
+  let h="",ch="";
+  for(const [nm,a,b] of SECS){
+    let items="",got=0;const tot=b-a+1;
+    for(let n=a;n<=b;n++){
+      const v=st.c[n];if(v)got++;
+      if(filter==="miss"&&v)continue;
+      if(filter==="dup"&&v<2)continue;
+      const lab=v===0?"falta":v===1?"tenho":"tenho, "+(v-1)+" repetido"+(v>2?"s":"");
+      items+=`<button class="t${v?" got":""}" data-n="${n}" aria-label="Cromo ${n}, ${lab}"><b>${n}</b>${v>1?`<i>+${v-1}</i>`:""}</button>`;
+    }
+    h+=`<section class="sec" id="s${a}"><div class="sh"><h3>${nm}</h3><span>${a}–${b} · ${got}/${tot}</span></div><div class="mb"><span style="width:${got/tot*100}%"></span></div>${items?`<div class="grid">${items}</div>`:`<p class="none">${filter==="miss"?"Secção completa.":"Sem repetidos nesta secção."}</p>`}</section>`;
+    ch+=`<button data-s="${a}" class="${got===tot?"full":""}">${nm} ${got}/${tot}</button>`;
+  }
+  $("#album").innerHTML=h;$("#chips").innerHTML=ch;
+}
+function listText(kind){
+  const out=[];let count=0;
+  for(const [nm,a,b] of SECS){
+    const xs=[];
+    for(let n=a;n<=b;n++){
+      const v=st.c[n];
+      if(kind==="miss"&&!v){xs.push(n);count++;}
+      if(kind==="dup"&&v>1){xs.push(v>2?`${n} (x${v-1})`:String(n));count+=v-1;}
+    }
+    if(xs.length)out.push(`${nm}: ${xs.join(", ")}`);
+  }
+  return {text:out.join("\n"),count};
+}
+function renderLists(){
+  const m=listText("miss"),d=listText("dup");
+  $("#lMiss").textContent=m.text||"Caderneta completa!";
+  $("#lDup").textContent=d.text||"Ainda não tens repetidos.";
+  $("#lMissN").textContent=m.count+" cromos";$("#lDupN").textContent=d.count+" cromos";
+}
+
+/* ---- códigos ---- */
+function b64(u8){let s="";u8.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function unb64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";const b=atob(s);return Uint8Array.from(b,ch=>ch.charCodeAt(0));}
+function pack(f){const u=new Uint8Array(Math.ceil(N/8));for(let n=1;n<=N;n++)if(f(n))u[(n-1)>>3]|=1<<((n-1)&7);return u;}
+function unpack(u){const s=new Set();for(let n=1;n<=N;n++)if(u[(n-1)>>3]&(1<<((n-1)&7)))s.add(n);return s;}
+function myCode(){return ["PAC1",encodeURIComponent(st.name.trim()||"Colecionador"),b64(pack(n=>!st.c[n])),b64(pack(n=>st.c[n]>1))].join("|");}
+function parse(t){
+  const m=String(t).match(/PAC1\|[^|\s]*\|[A-Za-z0-9_-]+\|[A-Za-z0-9_-]+/);
+  if(!m)return null;
+  const p=m[0].split("|");
+  try{return {name:decodeURIComponent(p[1]).slice(0,30)||"Colecionador",miss:unpack(unb64(p[2])),dup:unpack(unb64(p[3]))};}catch(e){return null;}
+}
+function qrSvg(text){
+  const q=qrcode(0,"M");q.addData(text);q.make();
+  const k=q.getModuleCount(),m=3;let d="";
+  for(let r=0;r<k;r++)for(let c=0;c<k;c++)if(q.isDark(r,c))d+=`M${c+m} ${r+m}h1v1h-1z`;
+  return `<svg viewBox="0 0 ${k+2*m} ${k+2*m}" role="img" aria-label="Código QR de troca" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#0f2147"/></svg>`;
+}
+function renderQR(){
+  const code=myCode();
+  $("#code").textContent=code;
+  try{$("#qr").innerHTML=qrSvg(code);}catch(e){$("#qr").innerHTML=`<p class="msg">Não foi possível desenhar o QR. Usa “Copiar código”.</p>`;}
+}
+
+function renderAll(){renderTop();renderAlbum();renderLists();renderQR();if(trade)renderTrade();$("#undo").disabled=!undo.length;}
+
+/* ---- alterações ---- */
+function snap(){undo.push(st.c.slice());if(undo.length>40)undo.shift();}
+function change(n,d){
+  const nv=st.c[n]+d;if(nv<0)return;
+  snap();st.c[n]=nv;save();renderAll();
+  if(d<0)toast(`Tiraste um ${n}`,true);
+}
+let tt;
+function toast(msg,canUndo){
+  $("#tMsg").textContent=msg;$("#tBtn").hidden=!canUndo;
+  $("#toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("#toast").classList.remove("on"),3200);
+}
+function doUndo(){const p=undo.pop();if(!p)return;st.c=p;save();renderAll();$("#toast").classList.remove("on");}
+$("#undo").onclick=doUndo;$("#tBtn").onclick=doUndo;
+
+let press=null,skip=false;
+const alb=$("#album");
+alb.addEventListener("pointerdown",e=>{
+  const b=e.target.closest(".t");if(!b)return;
+  skip=false;clearTimeout(press);
+  press=setTimeout(()=>{skip=true;change(+b.dataset.n,-1);},480);
+});
+["pointerup","pointerleave","pointercancel"].forEach(ev=>alb.addEventListener(ev,()=>clearTimeout(press)));
+alb.addEventListener("contextmenu",e=>{if(e.target.closest(".t"))e.preventDefault();});
+alb.addEventListener("click",e=>{
+  const b=e.target.closest(".t");if(!b)return;
+  if(skip){skip=false;return;}
+  change(+b.dataset.n,mode==="add"?1:-1);
+});
+$("#chips").onclick=e=>{const b=e.target.closest("button");if(b)document.getElementById("s"+b.dataset.s).scrollIntoView({behavior:"smooth"});};
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderAlbum();});
+document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x===b));});
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("[data-v]").forEach(x=>x.setAttribute("aria-selected",x===b));
+  document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+b.dataset.v);
+  window.scrollTo({top:0});
+});
+
+async function share(text,okMsg){
+  if(navigator.share){try{await navigator.share({text});return;}catch(e){if(e&&e.name==="AbortError")return;}}
+  copy(text,okMsg);
+}
+async function copy(text,okMsg){
+  try{await navigator.clipboard.writeText(text);toast(okMsg||"Copiado");}
+  catch(e){toast("Não consegui copiar — seleciona o texto e copia à mão");}
+}
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>share(($("#"+b.dataset.copy)===$("#lMiss")?"Faltam-me:\n":"Tenho repetidos:\n")+$("#"+b.dataset.copy).textContent,"Lista copiada"));
+if(navigator.share)document.querySelectorAll("[data-copy]").forEach(b=>b.textContent="Partilhar lista");
+$("#cpCode").onclick=()=>share("Código de troca da caderneta PAC (cola-o na app em Trocar):\n"+myCode(),"Código copiado");
+if(navigator.share)$("#cpCode").textContent="Partilhar código";
+
+/* ---- nome ---- */
+$("#nm").value=st.name;
+$("#nm").addEventListener("input",e=>{st.name=e.target.value.slice(0,30);save();renderQR();});
+
+/* ---- cópia de segurança ---- */
+$("#bkCopy").onclick=()=>copy("PACB1|"+st.c.slice(1).join("."),"Código de segurança copiado");
+let armed=null;
+function arm(btn,label,fn){
+  if(armed===btn){armed=null;btn.textContent=btn.dataset.l;fn();return;}
+  if(armed)armed.textContent=armed.dataset.l;
+  armed=btn;btn.dataset.l=btn.dataset.l||btn.textContent;btn.textContent=label;
+}
+$("#bkGo").onclick=e=>{
+  const m=$("#bkIn").value.match(/PACB1\|([\d.]+)/);
+  if(!m){$("#bkMsg").textContent="Esse código não parece uma cópia de segurança.";return;}
+  const xs=m[1].split(".");
+  if(xs.length!==N){$("#bkMsg").textContent="O código está incompleto.";return;}
+  arm(e.currentTarget,"Confirmar: substituir tudo",()=>{snap();st.c=clean({c:[0,...xs]}).c;save();renderAll();$("#bkMsg").textContent="Caderneta restaurada.";});
+};
+$("#reset").onclick=e=>arm(e.currentTarget,"Confirmar: apagar tudo",()=>{snap();st.c=new Array(N+1).fill(0);save();renderAll();toast("Caderneta apagada",true);});
+
+/* ---- ler código ---- */
+function readMsg(t){$("#readMsg").textContent=t;}
+function handle(text){
+  const o=parse(text);
+  if(!o){readMsg("Não reconheci esse código. Tem de ser um QR desta app (começa por PAC1).");return;}
+  readMsg("");
+  const recv=[...o.dup].filter(n=>!st.c[n]).sort((a,b)=>a-b);
+  const give=[...o.miss].filter(n=>st.c[n]>1).sort((a,b)=>a-b);
+  trade={name:o.name,recv,give,sr:new Set(recv),sg:new Set(give)};
+  renderTrade();$("#res").hidden=false;$("#res").scrollIntoView({behavior:"smooth"});
+}
+function chipRow(list,set,cls){
+  return list.length?`<div class="pick ${cls}">${list.map(n=>`<button data-k="${cls}" data-n="${n}" aria-pressed="${set.has(n)}">${n}</button>`).join("")}</div>`:`<p class="none">Nada nesta direção.</p>`;
+}
+function renderTrade(){
+  const t=trade,nm=esc(t.name);
+  t.recv=t.recv.filter(n=>!st.c[n]);t.give=t.give.filter(n=>st.c[n]>1);
+  [...t.sr].forEach(n=>{if(!t.recv.includes(n))t.sr.delete(n);});
+  [...t.sg].forEach(n=>{if(!t.give.includes(n))t.sg.delete(n);});
+  const fair=Math.min(t.recv.length,t.give.length);
+  $("#res").innerHTML=`<h2>Troca com ${nm}</h2>
+  <p class="msg" style="margin-top:0">${t.recv.length+t.give.length?`Dá para uma troca de ${fair} por ${fair}. Toca nos números para escolher.`:"Não há cromos para trocar entre vocês, por agora."}</p>
+  <p class="sum">${nm} pode dar-te (${t.recv.length})</p>${chipRow(t.recv,t.sr,"recv")}
+  <p class="sum">Tu podes dar a ${nm} (${t.give.length})</p>${chipRow(t.give,t.sg,"give")}
+  <p class="sum">Selecionados: recebes ${t.sr.size} · dás ${t.sg.size}</p>
+  <div class="row"><button class="btn pri" id="apply" ${t.sr.size+t.sg.size?"":"disabled"}>Registar troca</button><button class="btn" id="cpTrade">Copiar resumo</button><button class="btn" id="fairB">Equilibrar ${fair} por ${fair}</button></div>
+  <p class="msg">“Registar troca” marca os cromos que recebes e tira os repetidos que dás. A outra pessoa regista do lado dela.</p>`;
+}
+$("#res").addEventListener("click",e=>{
+  const t=trade;if(!t)return;
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.k){const s=b.dataset.k==="recv"?t.sr:t.sg,n=+b.dataset.n;s.has(n)?s.delete(n):s.add(n);renderTrade();return;}
+  if(b.id==="fairB"){const f=Math.min(t.recv.length,t.give.length);t.sr=new Set(t.recv.slice(0,f));t.sg=new Set(t.give.slice(0,f));renderTrade();}
+  if(b.id==="cpTrade")copy(`Troca PAC — recebo: ${[...t.sr].sort((a,b)=>a-b).join(", ")||"nada"} · dou: ${[...t.sg].sort((a,b)=>a-b).join(", ")||"nada"}`,"Resumo copiado");
+  if(b.id==="apply"){
+    const r=t.sr.size,g=t.sg.size;
+    snap();t.sr.forEach(n=>{if(!st.c[n])st.c[n]=1;});t.sg.forEach(n=>{if(st.c[n]>1)st.c[n]--;});
+    t.sr.clear();t.sg.clear();save();renderAll();toast(`Troca registada: +${r} cromos, −${g} repetidos`,true);
+  }
+});
+$("#cmp").onclick=()=>handle($("#paste").value);
+function loadImg(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i);};i.onerror=()=>{URL.revokeObjectURL(u);no();};i.src=u;});}
+$("#foto").addEventListener("change",async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  if(typeof jsQR==="undefined"){readMsg("O leitor de QR não carregou. Cola o código em vez disso.");return;}
+  readMsg("A ler a foto…");
+  try{
+    const img=await loadImg(f),cv=$("#cv"),cx=cv.getContext("2d",{willReadFrequently:true});
+    for(const max of [1000,1600,700,2400]){
+      const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+      cv.width=Math.round(img.naturalWidth*s);cv.height=Math.round(img.naturalHeight*s);
+      cx.drawImage(img,0,0,cv.width,cv.height);
+      const d=cx.getImageData(0,0,cv.width,cv.height),r=jsQR(d.data,cv.width,cv.height,{inversionAttempts:"attemptBoth"});
+      if(r&&r.data){handle(r.data);return;}
+    }
+    readMsg("Não encontrei um QR nessa foto. Aproxima-te mais, com o QR inteiro e nítido.");
+  }catch(err){readMsg("Não consegui abrir essa imagem.");}
+});
+
+let stream=null,raf=0;
+function stopCam(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$("#cam").hidden=true;}
+$("#camX").onclick=stopCam;
+$("#camB").onclick=async()=>{
+  if(typeof jsQR==="undefined"){readMsg("O leitor de QR não carregou. Cola o código em vez disso.");return;}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){readMsg("Este browser não deixa usar a câmara. Usa “Ler de uma foto”.");return;}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});}
+  catch(e){readMsg("Sem acesso à câmara. Dá permissão nas definições do browser ou usa “Ler de uma foto”.");return;}
+  const v=$("#vid"),cv=$("#cv"),cx=cv.getContext("2d",{willReadFrequently:true});
+  v.srcObject=stream;$("#cam").hidden=false;
+  try{await v.play();}catch(e){}
+  const tick=()=>{
+    if(!stream)return;
+    if(v.readyState>=2&&v.videoWidth){
+      const s=Math.min(1,720/Math.max(v.videoWidth,v.videoHeight));
+      cv.width=Math.round(v.videoWidth*s);cv.height=Math.round(v.videoHeight*s);
+      cx.drawImage(v,0,0,cv.width,cv.height);
+      const d=cx.getImageData(0,0,cv.width,cv.height),r=jsQR(d.data,cv.width,cv.height,{inversionAttempts:"dontInvert"});
+      if(r&&r.data&&parse(r.data)){stopCam();if(navigator.vibrate)navigator.vibrate(60);handle(r.data);return;}
+    }
+    raf=requestAnimationFrame(tick);
+  };
+  raf=requestAnimationFrame(tick);
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&stream)stopCam();});
+
+renderAll();
+
+/* ---- app instalável / offline ---- */
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
+}
+</script>
+</body>
+</html>
