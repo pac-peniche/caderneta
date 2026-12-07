@@ -189,9 +189,10 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 </main>
 
 <style>
-#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:#0f2147;color:#fff;border-radius:12px;padding:10px 14px;font-size:15px;display:flex;gap:12px;align-items:center;transition:transform .25s;z-index:9;max-width:calc(100% - 28px)}
-#toast.on{transform:translate(-50%,0);visibility:visible}
-#toast button{border:0;background:var(--lime);color:#0f2147;border-radius:8px;padding:6px 10px;font-weight:600;min-height:36px}
+#toast{position:fixed;left:0;right:0;margin-inline:auto;width:max-content;bottom:18px;transform:translateY(calc(100% + 40px));visibility:hidden;background:#0f2147;color:#fff;border-radius:12px;padding:10px 14px;font-size:15px;display:flex;gap:12px;align-items:center;transition:transform .25s;z-index:9;max-width:calc(100% - 28px)}
+#toast.on{transform:translateY(0);visibility:visible}
+#tMsg{min-width:0}
+#toast button{flex:none;white-space:nowrap;border:0;background:var(--lime);color:#0f2147;border-radius:8px;padding:6px 10px;font-weight:600;min-height:36px}
 </style>
 <style>
 #cam{position:fixed;inset:0;z-index:20;background:#000;display:grid;place-items:center}
@@ -410,7 +411,7 @@ $("#res").addEventListener("click",e=>{
   if(b.id==="apply"){
     const r=t.sr.size,g=t.sg.size;
     snap();t.sr.forEach(n=>{if(!st.c[n])st.c[n]=1;});t.sg.forEach(n=>{if(st.c[n]>1)st.c[n]--;});
-    t.sr.clear();t.sg.clear();save();renderAll();toast(`Troca registada: +${r} cromos, −${g} repetidos`,true);
+    t.sr.clear();t.sg.clear();save();renderAll();toast(`Troca feita: +${r} · −${g} repetidos`,true);
   }
 });
 $("#cmp").onclick=()=>handle($("#paste").value);
